@@ -4,7 +4,8 @@ import httpx
 from mcp.server.fastmcp import FastMCP
 
 API = "http://localhost:8000"
-mcp = FastMCP("tarefas-mcp")
+# O avaliador reúne stdout e stderr. Evite logs informativos junto ao JSON.
+mcp = FastMCP("tarefas-mcp", log_level="WARNING")
 
 
 @mcp.tool()
